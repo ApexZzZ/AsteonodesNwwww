@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us – Modern UI</title>
+ <!-- LOAD NAVIGATION -->
+<link rel="stylesheet" href="style.css">
+
+<div id="load-header"></div>
+
+<script>
+  fetch("header.html")
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById("load-header").innerHTML = data;
+    });
+</script>
+
+<script src="script.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">  <!-- AOS Scroll Animation -->  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">  <style>
+    :root {
+      --bg: #0b0d13;
+      --card: #121622;
+      --accent: #7b6cff;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #14182b, var(--bg));
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 60px 20px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 3rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #9f8cff, #6cf);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      margin-top: 10px;
+      margin-bottom: 60px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #161a2e, var(--card));
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      transition: transform .4s ease, box-shadow .4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+    }
+
+    .icon {
+      width: 64px;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: .9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .legal {
+      margin-top: 70px;
+      background: linear-gradient(180deg, #161a2e, var(--card));
+      border-radius: 20px;
+      padding: 35px;
+      box-shadow: 0 20px 40px rgba(0,0,0,.4);
+    }
+
+    .legal h2 {
+      font-size: 1.4rem;
+      margin-bottom: 25px;
+    }
+
+    .legal-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 60px;
+      font-size: .8rem;
+      color: #6b7280;
+    }
+
+    /* Animated SVG emoji */
+    .emoji {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+  </style></head>
+<body>  <div class="container">
+    <h1 data-aos="fade-up">GET IN TOUCH</h1>
+    <p class="subtitle" data-aos="fade-up" data-aos-delay="100">
+      Experience world‑class support around the clock. We’re here to help anytime.
+    </p><div class="grid">
+  <div class="card" data-aos="fade-up">
+    <svg class="icon emoji" viewBox="0 0 64 64" fill="none">
+      <circle cx="32" cy="32" r="30" fill="#7b6cff" />
+      <path d="M18 22h28v20H18z" fill="#fff" />
+    </svg>
+    <h3>Email Support</h3>
+    <p>help@wammuhost.com<br>Response within 24 hours</p>
+  </div>
+
+  <div class="card" data-aos="fade-up" data-aos-delay="100">
+    <svg class="icon emoji" viewBox="0 0 64 64" fill="none">
+      <rect x="6" y="10" width="52" height="40" rx="10" fill="#6cf" />
+      <circle cx="22" cy="30" r="4" fill="#000" />
+      <circle cx="42" cy="30" r="4" fill="#000" />
+    </svg>
+    <h3>Discord Community</h3>
+    <p>Join our Discord server for community support & discussion.</p>
+  </div>
+
+  <div class="card" data-aos="fade-up" data-aos-delay="200">
+    <svg class="icon emoji" viewBox="0 0 64 64" fill="none">
+      <rect x="12" y="8" width="40" height="48" rx="6" fill="#9f8cff" />
+      <line x1="20" y1="20" x2="44" y2="20" stroke="#fff" stroke-width="3" />
+      <line x1="20" y1="30" x2="44" y2="30" stroke="#fff" stroke-width="3" />
+    </svg>
+    <h3>Submit Ticket</h3>
+    <p>Create a support ticket. Official channel for issues.</p>
+  </div>
+</div>
+
+<div class="legal" data-aos="fade-up">
+  <h2>Legal Information</h2>
+
+  <div class="legal-item">📌 <span>Merchant Legal Entity: <strong>Tinku Sutradhar</strong></span></div>
+  <div class="legal-item">📞 <span>Telephone: 9234521981, 9613354980</span></div>
+  <div class="legal-item">📍 <span>Registered Address: Dhanekhowa, Assam, India – 782143</span></div>
+  <div class="legal-item">🏢 <span>Operational Address: Gardanibagh, Patna‑2, Bihar – 800002</span></div>
+  <div class="legal-item">✉️ <span>Email: help@wammuhost.com</span></div>
+  <div class="legal-item">🕒 <span>Last Updated: 17‑09‑2025</span></div>
+</div>
+
+  </div>  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>  <script>
+    AOS.init({
+      duration: 900,
+      once: true,
+      easing: 'ease-out-cubic'
+    });
+  </script>
+    <!-- LOAD FOOTER -->
+    <link rel="stylesheet" href="footer.css">
+
+<div id="footer"></div>
+
+<script>
+  fetch("footer.html")
+    .then(res => res.text())
+    .then(data => document.getElementById("footer").innerHTML = data);
+</script>
+  </body>
+</html>

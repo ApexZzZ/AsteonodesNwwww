@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AstroNodes WebHosting Plans</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --card-bg: rgba(20, 20, 25, 0.7);
+            --primary-blue: #00d2ff;
+            --primary-purple: #9d50bb;
+            --primary-orange: #ff4e50;
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Hero Section */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .header-label {
+            background: rgba(0, 210, 255, 0.1);
+            color: var(--primary-blue);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 20px;
+            border: 1px solid rgba(0, 210, 255, 0.2);
+        }
+
+        h1 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, #555);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .description {
+            color: var(--text-dim);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        /* Toggle Switch */
+        .toggle-container {
+            display: flex;
+            background: #111;
+            padding: 5px;
+            border-radius: 12px;
+            width: fit-content;
+            margin: 0 auto 50px;
+            border: 1px solid #222;
+        }
+
+        .toggle-btn {
+            padding: 12px 24px;
+            border: none;
+            background: transparent;
+            color: var(--text-dim);
+            cursor: pointer;
+            border-radius: 8px;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+
+        .toggle-btn.active {
+            background: var(--primary-blue);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+        }
+
+        /* Pricing Grid */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid #222;
+            border-radius: 24px;
+            padding: 40px 30px;
+            position: relative;
+            transition: transform 0.4s ease, border-color 0.4s ease;
+            text-align: left;
+            overflow: hidden;
+            opacity: 0; /* For scroll animation */
+            transform: translateY(30px);
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255,255,255,0.1);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+        }
+
+        .card-starter::before { background: var(--primary-blue); }
+        .card-pro::before { background: var(--primary-purple); }
+        .card-elite::before { background: var(--primary-orange); }
+
+        .plan-name { font-weight: 800; font-size: 1.2rem; color: var(--primary-blue); margin-bottom: 10px; }
+        .card-pro .plan-name { color: var(--primary-purple); }
+        .card-elite .plan-name { color: var(--primary-orange); }
+
+        .price { font-size: 2.5rem; font-weight: 800; margin: 20px 0; }
+        .price span { font-size: 1rem; color: var(--text-dim); font-weight: 400; }
+
+        .features { list-style: none; margin-top: 30px; }
+        .features li { 
+            margin-bottom: 12px; 
+            color: #ddd; 
+            font-size: 0.95rem; 
+            display: flex; 
+            align-items: center; 
+        }
+        .features li::before {
+            content: '✓';
+            margin-right: 12px;
+            font-weight: bold;
+        }
+
+        .cta-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 30px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .card-starter .cta-btn { background: linear-gradient(to right, #00d2ff, #3a7bd5); color: white; }
+        .card-pro .cta-btn { background: linear-gradient(to right, #9d50bb, #6e48aa); color: white; }
+        .card-elite .cta-btn { background: linear-gradient(to right, #ff4e50, #f9d423); color: white; }
+
+        .cta-btn:active { transform: scale(0.95); }
+
+    </style>
+</head>
+<body>
+  
+   <!-- LOAD NAVIGATION -->
+<link rel="stylesheet" href="style.css">
+
+<div id="load-header"></div>
+
+<script>
+  fetch("header.html")
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById("load-header").innerHTML = data;
+    });
+</script>
+
+<script src="script.js"></script>
+
+
+<div class="container">
+    <div class="header-label">Professional Hosting</div>
+    <h1>cPanel Web Hosting</h1>
+    <p class="description">A web hosting plan offers fast, dependable hosting for your website, including storage, bandwidth, and tools needed to keep your site online and running smoothly.</p>
+
+    <div class="toggle-container">
+        <button class="toggle-btn active" onclick="updatePricing('cpanel', this)">cPanel Hosting</button>
+        <button class="toggle-btn" onclick="updatePricing('simple', this)">Simple Hosting</button>
+    </div>
+
+
+
+    <div class="pricing-grid" id="pricing-grid">
+        </div>
+</div>
+
+<script>
+    const pricingData = {
+        cpanel: [
+            { name: 'STARTER PLAN', price: '99', color: 'starter', features: ['1 Website', '1 TB DDoS Protection', '1 GB NVMe SSD', '2 GB RAM', '70 GB Bandwidth'] },
+            { name: 'PRO PLAN', price: '199', color: 'pro', features: ['3 Websites', '5 TB DDoS Protection', '4 GB NVMe SSD', '4 GB RAM', '200 GB Bandwidth'] },
+            { name: 'ELITE PLAN', price: '299', color: 'elite', features: ['5 Websites', '10 TB DDoS Protection', '6 GB NVMe SSD', '7 GB RAM', '500 GB Bandwidth'] }
+        ],
+        simple: [
+            { name: 'LITE PLAN', price: '49', color: 'starter', features: ['1 Website', 'Standard Protection', '500 MB Storage', '1 GB RAM', '10 GB Bandwidth'] },
+            { name: 'BASIC PLAN', price: '89', color: 'pro', features: ['2 Websites', 'Standard Protection', '1 GB Storage', '2 GB RAM', '30 GB Bandwidth'] },
+            { name: 'PLUS PLAN', price: '149', color: 'elite', features: ['3 Websites', 'Advanced Protection', '2 GB Storage', '3 GB RAM', '50 GB Bandwidth'] }
+        ]
+    };
+
+    function renderCards(type) {
+        const grid = document.getElementById('pricing-grid');
+        grid.innerHTML = '';
+        
+        pricingData[type].forEach((plan, index) => {
+            const card = document.createElement('div');
+            card.className = `card card-${plan.color}`;
+            // Delay animation for each card
+            setTimeout(() => card.classList.add('visible'), index * 100);
+
+            card.innerHTML = `
+                <div class="plan-name">${plan.name}</div>
+                <div class="price">₹${plan.price}<span>/month</span></div>
+                <ul class="features">
+                    ${plan.features.map(f => `<li>${f}</li>`).join('')}
+                    <li>Free SSL Certificate</li>
+                    <li>Free Weekly Backups</li>
+                </ul>
+                <button class="cta-btn">Get Started Now →</button>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function updatePricing(type, btn) {
+        // Toggle Active Class
+        document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        // Render New Data
+        renderCards(type);
+    }
+
+    // Initial Load
+    renderCards('cpanel');
+</script>
+<!-- FEATURE -->
+
+
+    <!-- LOAD FOOTER -->
+    <link rel="stylesheet" href="footer.css">
+
+<div id="footer"></div>
+
+<script>
+  fetch("footer.html")
+    .then(res => res.text())
+    .then(data => document.getElementById("footer").innerHTML = data);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,192 @@
+* { box-sizing: border-box; font-family: system-ui, sans-serif; }
+body { margin:0; background:#050814; color:#fff; }
+
+/* NAV TOGGLE */
+.nav-toggle {
+  position: fixed;
+  top: 17px;
+  right: 14px;
+  z-index: 1000;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* SVG lines animation */
+.line {
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.nav-overlay.active + .nav-toggle svg .top {
+  transform: rotate(45deg) translate(10px,10px);
+}
+
+.nav-overlay.active + .nav-toggle svg .middle {
+  opacity: 0;
+}
+
+.nav-overlay.active + .nav-toggle svg .bottom {
+  transform: rotate(-45deg) translate(10px,-10px);
+}
+/* BANNER WRAPPER */
+.banner-wrapper { overflow:hidden; transition: height 0.35s ease; 
+  
+}
+
+/* COUPON */
+/* .coupon-banner {
+  position: fixed;
+  top: 0px;
+  right: 0%;
+  left: 0%;
+ /* transform: translateX(-50%); /* center horizontally */
+  /* display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px;
+  background: linear-gradient(90deg,#2b7cff,#4aa3ff);
+  border-radius: 4px;
+  font-size: 12px;
+  z-index: 999;
+
+  /* Add blurry blue border / glow */
+ /* box-shadow: 0 0 15px rgba(43,124,255,0.7),
+              0 0 30px rgba(74,163,255,0.5),
+              0 0 45px rgba(107,209,255,0.3);
+  backdrop-filter: blur(4px); /* optional subtle frosted effect /
+}
+.coupon-text { flex:10; font-weight:700;
+font-size: 12px; }
+.coupon-code {
+  background: rgba(255,255,255,0.2); border:none; color:#fff;
+  padding:8px 5px; border-radius:px; font-weight:600; cursor:pointer;
+  font-size: 13px; 
+}
+.coupon-close { background:none; border:none; color:#fff; font-size:18px; cursor:pointer; } */
+
+/* NAV OVERLAY */
+.nav-overlay {
+  position: fixed; inset:0;
+  background: rgba(0,0,0,0.45);
+  opacity:0; pointer-events:none;
+  transition: opacity 0.35s ease; z-index:998;
+}
+.nav-overlay.active { opacity:1; pointer-events:auto; }
+
+/* NAV PANEL */
+.nav {
+  height:100%; padding:18px;
+  background: linear-gradient(180deg, rgba(8,12,28,0.96), rgba(5,8,20,0.96));
+  transform: translateY(-100%);
+  transition: transform 0.45s cubic-bezier(0.22,1,0.36,1);
+}
+.nav-overlay.active .nav { transform: translateY(0); }
+
+/* HEADER */
+.nav-header { display:flex; align-items:center; margin-bottom:22px; }
+.brand { font-weight:600; }
+
+/* ITEMS */
+.nav-item, .submenu-item {
+  display:block; padding:16px 18px; border-radius:14px;
+  background: rgba(255,255,255,0.04); margin-bottom:12px;
+  text-decoration:none; color:inherit; transition:background 0.25s ease;
+}
+.nav-item:hover, .submenu-item:hover { background: rgba(255,255,255,0.08); }
+
+.nav-icon { margin-right:10px; vertical-align:middle; fill:white; }
+
+/* SUBMENU */
+.submenu { max-height:0; overflow:hidden; transition:max-height 0.35s ease; margin-left:8px; }
+
+/* CLIENT SPACE */
+.client-space-title { margin:26px 0 12px; padding-left:6px; font-weight:700; opacity:0.9; }
+
+/* HEADER GLASS BAR */
+.glass-header {
+  position: fixed;   /* 🔥 THIS makes it always visible */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+padding: 6px 18px; /* top-bottom | left-right */
+
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* INNER FLEX */
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* BRAND LEFT */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+
+.brand-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+
+  background: linear-gradient(135deg, #2b7cff, #6bd1ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* NAV TOGGLE */
+.nav-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+/* HAMBURGER LINES */
+.line {
+  fill: none;
+  stroke: white;
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  transform-origin: center;
+}
+
+/* X ANIMATION */
+.hamburger-svg.active .top {
+  transform: translateY(20px) rotate(45deg);
+}
+.hamburger-svg.active .middle {
+  opacity: 0;
+}
+.hamburger-svg.active .bottom {
+  transform: translateY(-20px) rotate(-45deg);
+}
+
+/* web hosting */
+/* ===== PARALLAX ===== */
+.parallax {
+  position: relative;
+  will-change: transform;
+  transition: transform 0.1s linear;
+}
+
+/* Disable parallax on small screens */
+@media (max-width: 768px) {
+  .parallax {
+    transform: none !important;
+  }
+}

@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Global Server Network</title>
+   <style>
+    /* ---------- RESET ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #121212, #050505);
+      color: #dcdcdc;
+      min-height: 200vh; /* extra height to test scroll */
+    }
+
+    /* ---------- NAVBAR ---------- */
+   /* .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 22px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .logo span {
+      color: #a855f7;
+    }
+
+    .menu {
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      display: flex;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .hero-content {
+      max-width: 700px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      color: #c084fc;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    .title {
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .gradient {
+      background: linear-gradient(90deg, #a855f7, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .description {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #b0b0b0;
+      margin-bottom: 40px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #2563eb;
+      color: #fff;
+      padding: 16px 40px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(37,99,235,0.4);
+    }
+
+    /* ---------- SCROLL ANIMATION ---------- */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+
+    .fade-up.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+  </style>
+
+<body>
+
+  <!-- NAVBAR -->
+  
+ 
+   <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content fade-up">
+      <div class="pill">
+        🎮 YOUR ULTIMATE GAMING PARTNER™
+      </div>
+
+      <h1 class="title">
+        <span class="gradient">HOSTING SOLUTION</span><br/>
+        <span class="gradient">MADE SIMPLE</span>
+      </h1>
+
+      <p class="description">
+        We've been providing Minecraft server hosting services, as well as
+        server hosting for other games since 2011. We support hosting for all
+        Minecraft versions and are dedicated to ensuring your experience is
+        fully supported. For a reliable server that makes modding easy, go with
+        AstroNodes.
+      </p>
+
+      <a href="#" class="btn">CREATE SERVER</a>
+    </div>
+  </section>
+
+  <!-- SCROLL SCRIPT -->
+  <script>
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+        }
+      });
+    });
+
+    document.querySelectorAll(".fade-up").forEach(el => observer.observe(el));
+  </script>
+
+
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Orbitron', sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #0a1a2f, #000);
+  color: #fff;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 40px;
+}
+
+h1 span {
+  color: #2f7cff;
+}
+
+.subtitle {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #aaa;
+}
+
+/* SERVER LIST */
+.locations {
+  margin-top: 40px;
+  max-width: 650px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.flag {
+  font-size: 32px;
+  margin-right: 14px;
+}
+
+.info {
+  flex: 1;
+  text-align: left;
+}
+
+.cpu {
+  font-size: 12px;
+  color: #aaa;
+}
+
+.latency {
+  min-width: 75px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* LATENCY COLORS */
+.good {
+  background: linear-gradient(135deg, #00ff99, #00cc66);
+  color: #000;
+}
+
+.medium {
+  background: linear-gradient(135deg, #ffd000, #ff9900);
+  color: #000;
+}
+
+.high {
+  background: linear-gradient(135deg, #ff4d4d, #ff0000);
+}
+
+/* MAP */
+.map-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 60px;
+}
+
+.map-container {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  aspect-ratio: 2 / 1;
+
+  background: url("https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/World_map_-_low_resolution.svg/2000px-World_map_-_low_resolution.svg.png")
+    no-repeat center;
+  background-size: contain;
+
+  /* WHITE MAP */
+  filter: invert(1) brightness(1.8);
+  opacity: 0.4;
+}
+
+/* DOT */
+.dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 12px currentColor;
+}
+
+/* PULSE */
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse 2s infinite;
+  opacity: 2;
+}
+
+@keyframes pulse {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(3); opacity: 0; }
+}
+
+/* TOOLTIP */
+.tooltip {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #000;
+  font-size: 11px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.2s;
+}
+
+.dot:hover .tooltip {
+  opacity: 1;
+}
+
+/* DOT POSITIONS (RESPONSIVE) */
+.india { top: 55%; left: 67%; }
+.usa { top: 38%; left: 23%; }
+.germany { top: 32%; left: 50%; }
+.singapore { top: 62%; left: 73%; }
+
+/* FOOTER TITLE */
+.footer-title {
+  margin-top: 50px;
+  font-size: 32px;
+}
+
+.footer-title span {
+  color: #2f7cff;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  h1 { font-size: 30px; }
+}
+</style>
+
+
+<body>
+  
+  
+ <!-- LOAD NAVIGATION -->
+<link rel="stylesheet" href="style.css">
+
+<div id="load-header"></div>
+
+<script>
+  fetch("header.html")
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById("load-header").innerHTML = data;
+    });
+</script>
+
+<script src="script.js"></script>
+
+
+<section class="features-section ">
+  <h2>Advanced <span>Features</span></h2>
+  <p class="features-sub">Everything you need for professional game server hosting</p>
+
+  <div class="features-grid">
+
+    <div class="feature-card">
+      <div class="icon animated">⚙️</div>
+      <h3>High Performance</h3>
+      <p>Powered by latest generation processors.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="icon animated">⚡</div>
+      <h3>Low Latency</h3>
+      <p>Optimized network infrastructure for minimal lag.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="icon animated">🛡️</div>
+      <h3>Advanced Security</h3>
+      <p>Multi-layered protection for your data.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="icon animated">💾</div>
+      <h3>Auto Recovery</h3>
+      <p>Automatic backups and server recovery systems.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="icon animated">🎛️</div>
+      <h3>Full Control</h3>
+      <p>Complete server control panel.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="icon animated">📊</div>
+      <h3>Resource Scaling</h3>
+      <p>Dynamic resource allocation based on demand.</p>
+    </div>
+
+  </div>
+</section>
+
+<style>
+.features-section{max-width:1100px;margin:60px auto;padding:0 20px;text-align:center;}
+.features-section h2{font-size:42px;} .features-section h2 span{color:#2f7cff;}
+.features-sub{margin-top:10px;color:#aaa;font-size:14px;}
+.features-grid{margin-top:50px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;}
+.feature-card{position:relative;overflow:hidden;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:22px;text-align:left;backdrop-filter:blur(14px);cursor:pointer;transition:transform .3s ease, box-shadow .3s ease;}
+.feature-card:hover{transform:translateY(-6px);box-shadow:0 0 30px rgba(47,124,255,0.2);}
+.feature-card .icon{font-size:26px;margin-bottom:10px;color:#2f7cff;}
+.icon.animated{animation:float 3s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(47,124,255,0.7));}
+@keyframes float{0%{transform:translateY(0);}50%{transform:translateY(-6px);}100%{transform:translateY(0);}}
+.feature-card h3{font-size:18px;margin-bottom:6px;}
+.feature-card p{font-size:13px;color:#aaa;line-height:1.5;}
+/* RIPPLE */
+.feature-card span.ripple{position:absolute;border-radius:50%;transform:scale(0);animation:ripple 0.6s linear;background:rgba(47,124,255,0.35);}
+@keyframes ripple{to{transform:scale(4);opacity:0;}}
+</style>
+
+<script>
+document.querySelectorAll(".feature-card").forEach(card=>{
+  card.addEventListener("click",function(e){
+    const ripple=document.createElement("span");
+    ripple.classList.add("ripple");
+    const rect=card.getBoundingClientRect();
+    ripple.style.left=e.clientX-rect.left+"px";
+    ripple.style.top=e.clientY-rect.top+"px";
+    card.appendChild(ripple);
+    setTimeout(()=>ripple.remove(),600);
+  });
+});
+</script>
+
+<div class="container">
+
+<h1>Global <span>Server Network</span></h1>
+<p class="subtitle">Live latency-based infrastructure</p>
+
+<div class="locations">
+  <div class="location">
+    <div class="flag">🇮🇳</div>
+    <div class="info">
+      <h3>India</h3>
+      <div class="cpu">Ryzen / Xeon</div>
+    </div>
+    <div class="latency" id="latency-india"><span id="ms-india">--</span>ms</div>
+  </div>
+
+  <div class="location">
+    <div class="flag">🇺🇸</div>
+    <div class="info">
+      <h3>United States</h3>
+      <div class="cpu">Ampere Altra</div>
+    </div>
+    <div class="latency" id="latency-usa"><span id="ms-usa">--</span>ms</div>
+  </div>
+
+  <div class="location">
+    <div class="flag">🇩🇪</div>
+    <div class="info">
+      <h3>Germany</h3>
+      <div class="cpu">Ryzen 9</div>
+    </div>
+    <div class="latency" id="latency-germany"><span id="ms-germany">--</span>ms</div>
+  </div>
+
+  <div class="location">
+    <div class="flag">🇸🇬</div>
+    <div class="info">
+      <h3>Singapore</h3>
+      <div class="cpu">Intel Xeon</div>
+    </div>
+    <div class="latency" id="latency-singapore"><span id="ms-singapore">--</span>ms</div>
+  </div>
+</div>
+
+<div class="map-wrapper">
+  <div class="map-container">
+
+    <div class="dot india" id="dot-india">
+      <div class="tooltip">India • <span id="tip-india"></span>ms</div>
+    </div>
+
+    <div class="dot usa" id="dot-usa">
+      <div class="tooltip">USA • <span id="tip-usa"></span>ms</div>
+    </div>
+
+    <div class="dot germany" id="dot-germany">
+      <div class="tooltip">Germany • <span id="tip-germany"></span>ms</div>
+    </div>
+
+    <div class="dot singapore" id="dot-singapore">
+      <div class="tooltip">Singapore • <span id="tip-singapore"></span>ms</div>
+    </div>
+
+  </div>
+</div>
+
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Orbitron', sans-serif;
+  background:#05080f;
+  color:#fff;
+}
+
+/* ===== Background ===== */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at top,#0e1c40,#05080f 60%);
+  z-index:-1;
+}
+
+/* ===== Header ===== */
+header{
+  padding:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:700;
+}
+
+.logo span{
+  color:#2f6bff;
+}
+
+.menu{
+  font-size:26px;
+}
+
+/* ===== Hero ===== */
+.hero{
+  text-align:center;
+  padding:40px 20px;
+  padding-top: 80px;
+}
+
+.hero h1{
+  font-size:34px;
+}
+
+.hero span{
+  color:#2f6bff;
+}
+
+.hero p{
+  color:#b6c2ff;
+  font-size:14px;
+  margin-top:10px;
+}
+
+/* ===== Services ===== */
+.services{
+  padding:10px;
+}
+
+/* Card */
+.service-card{
+  background:#05080f;
+  border-radius:18px;
+  overflow:hidden;
+  margin-bottom:30px;
+  box-shadow:0 0 25px rgba(47,107,255,.18);
+}
+
+/* Banner */
+.service-banner{
+  position:relative;
+  height:190px;
+}
+
+.service-banner img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.banner-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to bottom,
+    rgba(0,0,0,.15),
+    rgba(0,0,0,.9)
+  );
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+}
+
+.banner-overlay h2{
+  font-size:24px;
+  margin-bottom:5px;
+}
+
+.banner-overlay p{
+  font-size:13px;
+  color:#cfd7ff;
+}
+
+/* Content */
+.service-content{
+  padding:25px;
+  text-align:center;
+}
+
+.starting{
+  font-size:13px;
+  color:#8ea2ff;
+}
+
+.price{
+  font-size:34px;
+  margin:10px 0 20px;
+}
+
+.price small{
+  font-size:14px;
+  color:#8ea2ff;
+}
+
+/* Features */
+.features{
+  list-style:none;
+  text-align:left;
+  margin-bottom:25px;
+}
+
+.features li{
+  font-size:14px;
+  margin-bottom:10px;
+  color:#e3e7ff;
+}
+
+.features li::before{
+  content:"✔ ";
+  color:#2f6bff;
+}
+
+/* Button */
+.view-btn{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:14px;
+  background:#2f6bff;
+  color:#fff;
+  font-family:'Orbitron', sans-serif;
+  font-size:15px;
+  cursor:pointer;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+}
+
+.view-btn:hover{
+  background:#4b7bff;
+}
+
+/* Desktop */
+@media(min-width:768px){
+  .services{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+    padding:30px;
+  }
+}
+</style>
+</head>
+
+<body>
+<h1>    </h1>
+<h1>    </h1>
+
+<section class="features-section">
+  <h2>Simple Pricing <span>Plan</span></h2>
+  <p class="features-sub">Choose your perfect plan for your needs. No hidden fees </p>
+
+<section class="services">
+
+  <!-- Minecraft -->
+  <div class="service-card">
+    <div class="service-banner">
+      <img src="https://cdn.discordapp.com/attachments/1138777905984450570/1457263834866651277/download_-_2026-01-04T123038.510.jpg?ex=695b5e34&is=695a0cb4&hm=ae16970fc83136f2f86fec371565d8170c293d17b4f00e31146833a25427de02&">
+      <div class="banner-overlay">
+        <h2>Minecraft Servers</h2>
+        <p>High-performance minecraft hosting for all types of softwares</p>
+      </div>
+    </div>
+    <div class="service-content">
+      <div class="starting">Starting at</div>
+      <div class="price">₹139.00 <small>/month</small></div>
+      <ul class="features">
+        <li>Instant deployment</li>
+        <li>DDoS protection</li>
+        <li>24/7 support</li>
+        <li>Custom configurations</li>
+        <li>Mod support</li>
+      </ul>
+       <a href="./minecraft.html" class="view-btn">View Plans ></a>
+    </div>
+  </div>
+
+  <!-- VPS -->
+  <div class="service-card">
+    <div class="service-banner">
+      <img src="https://cdn.discordapp.com/attachments/1138777905984450570/1457267413467922493/images_-_2026-01-04T124121.636.jpg?ex=695b618a&is=695a100a&hm=d1d80cb076cf3815577393348ea35f3e9dff006d7fbf175586305d6a3a04032a&">
+      <div class="banner-overlay">
+        <h2>VPS Hosting</h2>
+        <p>High performance virtual private servers</p>
+      </div>
+    </div>
+    <div class="service-content">
+      <div class="starting">Starting at</div>
+      <div class="price">₹399.00 <small>/month</small></div>
+      <ul class="features">
+        <li>NVMe SSD storage</li>
+        <li>Full root access</li>
+        <li>DDoS protection</li>
+        <li>Scalable resources</li>
+        <li>Multiple OS options</li>
+      </ul>
+             <a href="./vps.html" class="view-btn">View Plans ></a>
+    </div>
+  </div>
+
+  <!-- Web -->
+  <div class="service-card">
+    <div class="service-banner">
+      <img src="https://cdn.discordapp.com/attachments/1138777905984450570/1457267392404001012/images_-_2026-01-04T124448.005.jpg?ex=695b6185&is=695a1005&hm=5aa6403726484d97b29fccb00a6a261d7c0d76abeecfab5dbf377c79fa2102b0&">
+      <div class="banner-overlay">
+        <h2>Web Hosting</h2>
+        <p>Fast & secure web hosting solutions</p>
+      </div>
+    </div>
+    <div class="service-content">
+      <div class="starting">Starting at</div>
+      <div class="price">₹99.00 <small>/month</small></div>
+      <ul class="features">
+        <li>Free SSL certificate</li>
+        <li>cPanel access</li>
+        <li>Unlimited bandwidth</li>
+        <li>Email hosting</li>
+        <li>Daily backups</li>
+      </ul>
+             <a href="./web.html" class="view-btn">View Plans ></a>
+    </div>
+  </div>
+
+  <!-- Bot -->
+  <div class="service-card">
+    <div class="service-banner">
+      <img src="https://cdn.discordapp.com/attachments/1138777905984450570/1457267404471009352/images_-_2026-01-04T124346.974.jpg?ex=695b6187&is=695a1007&hm=9fcb2ef8a413b0ecc73a6e7faf9fa0bf61a367f18bd3355156df9bde911d798d&">
+      <div class="banner-overlay">
+        <h2>Bot Hosting</h2>
+        <p>24/7 hosting for Discord & Telegram bots</p>
+      </div>
+    </div>
+    <div class="service-content">
+      <div class="starting">Starting at</div>
+      <div class="price">₹149.00 <small>/month</small></div>
+      <ul class="features">
+        <li>Always online bots</li>
+        <li>Low latency</li>
+        <li>Node.js & Python</li>
+        <li>Easy deployment</li>
+        <li>24/7 monitoring</li>
+      </ul>
+             <a href="./bot.html" class="view-btn">View Plans ></a>
+    </div>
+  </div>
+
+</section>
+
+</div>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Orbitron', sans-serif;
+  background:#05080f;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* Background */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at top,#0e1c40,#05080f 60%);
+  z-index:-1;
+}
+
+/* Floating dots */
+/* .dot{
+  position:fixed;
+  width:4px;
+  height:4px;
+  background:#fff;
+  border-radius:50%;
+  opacity:.7;
+  animation:float 6s infinite ease-in-out;
+}
+@keyframes float{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-20px)}
+  100%{transform:translateY(0)}
+} */
+
+/* Header */
+header{
+  padding:18px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:700;
+}
+
+.logo span{
+  color:#2f6bff;
+}
+
+.menu{
+  font-size:26px;
+}
+
+/* FAQ Heading */
+.faq-head{
+  padding:40px 20px 20px;
+}
+
+.faq-head h1{
+  font-size:34px;
+  line-height:1.2;
+}
+
+.faq-head span{
+  color:#2f6bff;
+}
+
+.faq-head p{
+  margin-top:12px;
+  font-size:14px;
+  color:#b6c2ff;
+}
+
+/* FAQ Container */
+.faq-container{
+  padding:20px;
+}
+
+/* FAQ Item */
+.faq-item{
+  background:linear-gradient(180deg,#0c1222,#070b14);
+  border-radius:14px;
+  margin-bottom:15px;
+  overflow:hidden;
+  border:1px solid rgba(47,107,255,.15);
+}
+
+.faq-question{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px;
+  cursor:pointer;
+}
+
+.q-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.q-number{
+  width:28px;
+  height:28px;
+  border-radius:6px;
+  background:#0d1c3d;
+  color:#2f6bff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:13px;
+}
+
+.q-text{
+  font-size:14px;
+}
+
+.arrow{
+  color:#2f6bff;
+  font-size:20px;
+  transition:.3s;
+}
+
+/* Answer */
+.faq-answer{
+  max-height:0;
+  overflow:hidden;
+  transition:.3s ease;
+  padding:0 18px;
+}
+
+.faq-answer p{
+  font-size:13px;
+  color:#cfd7ff;
+  padding-bottom:15px;
+}
+
+/* Active */
+.faq-item.active .faq-answer{
+  max-height:120px;
+}
+
+.faq-item.active .arrow{
+  transform:rotate(90deg);
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating dots -->
+<!-- <div class="dot" style="top:20%;left:10%"></div>
+<div class="dot" style="top:40%;left:70%"></div>
+<div class="dot" style="top:65%;left:30%"></div>
+<div class="dot" style="top:80%;left:80%"></div>
+-->
+<!-- <header>
+  <div class="logo">Ender<span>Cloud</span></div>
+  <div class="menu">☰</div>
+</header> -->
+
+<section class="faq-head">
+  <h1>Frequently Asked <br><span>Questions</span></h1>
+  <p>Find answers to common questions about our global game server hosting services</p>
+</section>
+
+<section class="faq-container">
+
+  <div class="faq-item">
+    <div class="faq-question">
+      <div class="q-left">
+        <div class="q-number">01</div>
+        <div class="q-text">How fast is the server deployment?</div>
+      </div>
+      <div class="arrow">›</div>
+    </div>
+    <div class="faq-answer">
+      <p>Our servers are deployed instantly after payment confirmation, usually within seconds.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      <div class="q-left">
+        <div class="q-number">02</div>
+        <div class="q-text">Where are your servers located?</div>
+      </div>
+      <div class="arrow">›</div>
+    </div>
+    <div class="faq-answer">
+      <p>We offer multiple global locations including Asia, Europe, and North America.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      <div class="q-left">
+        <div class="q-number">03</div>
+        <div class="q-text">Can I upgrade my plan later?</div>
+      </div>
+      <div class="arrow">›</div>
+    </div>
+    <div class="faq-answer">
+      <p>Yes, you can upgrade or downgrade your plan anytime from your control panel.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      <div class="q-left">
+        <div class="q-number">04</div>
+        <div class="q-text">What control panel do you use?</div>
+      </div>
+      <div class="arrow">›</div>
+    </div>
+    <div class="faq-answer">
+      <p>We use a custom high-performance control panel designed for simplicity and speed.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      <div class="q-left">
+        <div class="q-number">05</div>
+        <div class="q-text">Do you offer a money-back guarantee?</div>
+      </div>
+      <div class="arrow">›</div>
+    </div>
+    <div class="faq-answer">
+      <p>Yes, we provide a 7-day money-back guarantee on all hosting plans.</p>
+    </div>
+  </div>
+
+</section>
+
+<script>
+document.querySelectorAll('.faq-question').forEach(q=>{
+  q.addEventListener('click',()=>{
+    q.parentElement.classList.toggle('active');
+  });
+});
+</script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Orbitron',sans-serif;
+  background:#05080f;
+  color:#fff;
+}
+
+/* Background glow */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at top,#0e1c40,#05080f 60%);
+  z-index:-1;
+}
+
+/* Header */
+header{
+  padding:18px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{font-size:22px;font-weight:700}
+.logo span{color:#2f6bff}
+
+/* Section */
+.platform{
+  padding:50px 20px;
+}
+
+.badge{
+  background:#0d1c3d;
+  color:#2f6bff;
+  padding:8px 14px;
+  border-radius:10px;
+  font-size:13px;
+  display:inline-block;
+  margin-bottom:15px;
+}
+
+.platform h2{font-size:34px}
+.platform h2 span{color:#2f6bff}
+.platform p{
+  color:#b6c2ff;
+  font-size:14px;
+  margin-top:10px;
+  max-width:520px;
+}
+
+/* Layout */
+.platform-wrap{
+  margin-top:40px;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:30px;
+}
+
+/* Features */
+.features{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.feature{
+  background:linear-gradient(180deg,#0c1222,#070b14);
+  border-radius:14px;
+  padding:18px;
+  cursor:pointer;
+  border:1px solid rgba(47,107,255,.15);
+  position:relative;
+  overflow:hidden;
+}
+
+.feature h3{font-size:16px}
+.feature p{
+  font-size:13px;
+  color:#cfd7ff;
+  margin-top:6px;
+}
+
+.feature.active{
+  border-color:#2f6bff;
+  box-shadow:0 0 20px rgba(47,107,255,.35);
+}
+
+/* Timer bar */
+.timer{
+  position:absolute;
+  bottom:0;
+  left:0;
+  height:3px;
+  width:0%;
+  background:#2f6bff;
+}
+
+/* Preview */
+.preview-box{
+  position:relative;
+  height:260px;
+}
+
+.preview{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  opacity:0;
+  transform:scale(.95);
+  transition:opacity .5s ease, transform .5s ease;
+}
+
+.preview.active{
+  opacity:1;
+  transform:scale(1);
+}
+
+/* Desktop */
+@media(min-width:900px){
+  .platform-wrap{
+    grid-template-columns:1fr 1.2fr;
+    align-items:center;
+  }
+  .preview-box{height:420px}
+}
+</style>
+</head>
+
+<body>
+
+<section class="platform">
+
+  <span class="badge">Our Panel</span>
+  <h2>Experience Our <span>Platform</span></h2>
+  <p>Discover the powerful features that make our platform the perfect choice for your needs</p>
+
+  <div class="platform-wrap">
+
+    <!-- FEATURES -->
+    <div class="features">
+
+      <div class="feature active" data-img="dash">
+        <h3>Main Dashboard</h3>
+        <p>View server status, players and resource usage.</p>
+        <div class="timer"></div>
+      </div>
+
+      <div class="feature" data-img="server">
+        <h3>Server Dashboard</h3>
+        <p>Manage worlds, RAM, server type and console.</p>
+        <div class="timer"></div>
+      </div>
+
+      <div class="feature" data-img="plugin">
+        <h3>One-Click Plugin Installer</h3>
+        <p>Install plugins instantly without config.</p>
+        <div class="timer"></div>
+      </div>
+
+      <div class="feature" data-img="version">
+        <h3>Version Changer</h3>
+        <p>Switch Paper, Forge, Fabric easily.</p>
+        <div class="timer"></div>
+      </div>
+
+    </div>
+
+    <!-- PREVIEW -->
+    <div class="preview-box">
+      <img id="dash" class="preview active" src="https://cdn.discordapp.com/attachments/1138777905984450570/1457295842334474251/image.webp?ex=695b7c04&is=695a2a84&hm=b760db8a47946677403e0fc4b7bc428d71bd54afc3293f052075826f43ce5d0d&">
+      <img id="server" class="preview" src="https://cdn.discordapp.com/attachments/1138777905984450570/1457295877147201536/image_1.webp?ex=695b7c0c&is=695a2a8c&hm=6e4a3fea7db61ae0ee639a93130a1fad1b6e7be9864deb85627a911f80395d3b&">
+      <img id="plugin" class="preview" src="https://cdn.discordapp.com/attachments/1138777905984450570/1457295860433162424/image_3.webp?ex=695b7c08&is=695a2a88&hm=fb061586a9a1342358d7e7ed64c4003d06e0c6830db2370d3b32cc528447ec7d&">
+      <img id="version" class="preview" src="https://cdn.discordapp.com/attachments/1138777905984450570/1457295877147201536/image_1.webp?ex=695b7c0c&is=695a2a8c&hm=6e4a3fea7db61ae0ee639a93130a1fad1b6e7be9864deb85627a911f80395d3b&">
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+const features = document.querySelectorAll('.feature');
+const previews = document.querySelectorAll('.preview');
+let index = 0;
+let interval;
+const duration = 4000;
+
+function activate(i){
+  features.forEach((f,idx)=>{
+    f.classList.toggle('active', idx===i);
+    f.querySelector('.timer').style.width = idx===i ? '100%' : '0%';
+    f.querySelector('.timer').style.transition = idx===i ? `width ${duration}ms linear` : 'none';
+  });
+
+  previews.forEach(p=>p.classList.remove('active'));
+  document.getElementById(features[i].dataset.img).classList.add('active');
+
+  index = i;
+}
+
+function start(){
+  interval = setInterval(()=>{
+    activate((index+1)%features.length);
+  }, duration);
+}
+
+features.forEach((f,i)=>{
+  f.addEventListener('click',()=>{
+    clearInterval(interval);
+    activate(i);
+    start();
+  });
+});
+
+activate(0);
+start();
+</script>
+
+
+
+<script>
+function random(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+const servers = {
+  india: { range:[15,35], box:"latency-india", dot:"dot-india", ms:"ms-india", tip:"tip-india" },
+  usa: { range:[70,120], box:"latency-usa", dot:"dot-usa", ms:"ms-usa", tip:"tip-usa" },
+  germany: { range:[110,160], box:"latency-germany", dot:"dot-germany", ms:"ms-germany", tip:"tip-germany" },
+  singapore: { range:[35,65], box:"latency-singapore", dot:"dot-singapore", ms:"ms-singapore", tip:"tip-singapore" }
+};
+
+function applyLatency(ms, box, dot) {
+  box.classList.remove("good","medium","high");
+
+  if (ms < 40) {
+    box.classList.add("good");
+    dot.style.color = "#00008B";
+  } else if (ms < 90) {
+    box.classList.add("medium");
+    dot.style.color = "#00008B";
+  } else {
+    box.classList.add("high");
+    dot.style.color = "#00008B"; 
+  }
+}
+
+function updateLatency() {
+  for (const key in servers) {
+    const s = servers[key];
+    const value = random(...s.range);
+
+    document.getElementById(s.ms).textContent = value;
+    document.getElementById(s.tip).textContent = value;
+
+    applyLatency(
+      value,
+      document.getElementById(s.box),
+      document.getElementById(s.dot)
+    );
+  }
+}
+
+updateLatency();
+setInterval(updateLatency, 2000);
+</script>
+
+    <link rel="stylesheet" href="footer.css">
+
+<div id="footer"></div>
+
+<script>
+  fetch("footer.html")
+    .then(res => res.text())
+    .then(data => document.getElementById("footer").innerHTML = data);
+</script>
+
+</body>
+</html>
